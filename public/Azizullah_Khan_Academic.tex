@@ -3,7 +3,6 @@
 \usepackage[T1]{fontenc}
 \usepackage{latexsym}
 
-\usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
@@ -17,13 +16,14 @@
 \usepackage{amsmath}
 \input{glyphtounicode}
 
+% Two-page academic layout: normal margins, name and page number in the footer
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.6in,bottom=0.6in]{geometry}
+
 \pagestyle{fancy}
 \fancyhf{}
 \fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-
-\usepackage[letterpaper,left=0.25in,right=0.25in,top=0.2in,bottom=0.2in]{geometry}
 
 \urlstyle{same}
 \raggedbottom
@@ -31,9 +31,9 @@
 \setlength{\tabcolsep}{0in}
 
 \titleformat{\section}{\bfseries\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule]
-\newlength{\entrygap}\setlength{\entrygap}{0.5pt}
-\newlength{\sectiongap}\setlength{\sectiongap}{2pt}
-\titlespacing*{\section}{0pt}{\sectiongap}{2pt}
+\newlength{\entrygap}\setlength{\entrygap}{4pt}
+\newlength{\sectiongap}\setlength{\sectiongap}{7pt}
+\titlespacing*{\section}{0pt}{\sectiongap}{4pt}
 
 \pdfgentounicode=1
 
@@ -43,6 +43,7 @@
 % ---------- Commands ----------
 \newcommand{\resumeItem}[1]{\item\small{#1}}
 
+% Entry: bold title and date on row one, italic detail and italic right text on row two
 \newcommand{\resumeSubheading}[4]{
   \item
     \begin{tabular*}{\dimexpr\textwidth-0.15in\relax}[t]{l@{\extracolsep{\fill}}r}
@@ -51,154 +52,166 @@
     \end{tabular*}
 }
 
-\newcommand{\resumeProjectHeading}[2]{
+% One-line entry: text on the left, date on the right
+\newcommand{\resumeLine}[2]{
     \item
     \begin{tabular*}{\dimexpr\textwidth-0.15in\relax}{l@{\extracolsep{\fill}}r}
       \small#1 & \small #2 \\
     \end{tabular*}
 }
 
-\newcommand{\resumeProjectHeadingSup}[3]{
-    \item
-    \begin{tabular*}{\dimexpr\textwidth-0.15in\relax}{l@{\extracolsep{\fill}}r}
-      \small#1 & \small #2 \\
-      \textit{\small #3} & \\
-    \end{tabular*}
-}
-
-% Paper entry: full title on its own row, then citation (left) and origin (right)
-\newcommand{\resumePaperHeading}[3]{
+% Paper entry: full title on row one, citation and dates on row two, role and supervisor on row three
+\newcommand{\resumePaperHeading}[4]{
     \item
     \begin{tabular*}{\dimexpr\textwidth-0.15in\relax}{l@{\extracolsep{\fill}}r}
       \multicolumn{2}{@{}p{\dimexpr\textwidth-0.15in\relax}@{}}{\raggedright\small\textbf{#1}} \\
-      \small #2 & \textit{\small #3} \\
+      \small #2 & \small #3 \\
+      \multicolumn{2}{@{}l}{\textit{\small #4}} \\
     \end{tabular*}
 }
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\newcommand{\resumePubHeading}[2]{
-    \item
-    \begin{tabular*}{\dimexpr\textwidth-0.15in\relax}{p{0.88\textwidth}@{\extracolsep{\fill}}r}
-      \small#1 & \small #2 \\
-    \end{tabular*}
-}
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=\entrygap]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[topsep=1pt, partopsep=0pt, parsep=0pt, itemsep=1pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}}
 
 \begin{document}
 
 % ---------- Heading ----------
 \begin{center}
-    {\huge \bfseries\scshape Azizullah Khan} \\
+    {\huge \bfseries\scshape Azizullah Khan} \\ \vspace{3pt}
     \small \faPhone* \ +92 336 8912810 $|$
     \faEnvelope \ \href{mailto:azizullah.khan.16@outlook.com}{\ul{azizullah.khan.16@outlook.com}} $|$
     \faGlobe \ \href{https://azizullahkhan16.github.io}{\ul{azizullahkhan16.github.io}} \\
     \faGithub \ \href{https://github.com/azizullahkhan16}{\ul{github.com/azizullahkhan16}} $|$
     \faLinkedin \ \href{https://www.linkedin.com/in/azizullah-khan-79a419278/}{\ul{linkedin.com/in/azizullah-khan-79a419278}}
 \end{center}
-\vspace{-8pt}
+\vspace{-6pt}
+
+% ---------- Research Interests ----------
+\section{Research Interests}
+  \vspace{1pt}
+  {\small Distributed systems for machine learning, particularly how GPU clusters are managed for training and serving at scale: optimizing how a model is split, placed and scaled across GPUs for its architecture, hardware and workload. I am also interested in operating systems, parallel and distributed computing, and cloud computing.}
 
 % ---------- Education ----------
 \section{Education}
   \resumeSubHeadingListStart
     \resumeSubheading
       {Institute of Business Administration (IBA)}{Karachi, Pakistan}
-      {Bachelor of Science in Computer Science \textup{$|$ CGPA 3.76/4.0 $|$ Dean's Honor List (4 consecutive years)}}{August 2021 -- May 2025}
+      {Bachelor of Science in Computer Science}{Aug 2021 -- May 2025}
       \resumeItemListStart
-        \resumeItem{Coursework: Operating Systems, Parallel \& Distributed Computing, Computer Architecture \& Assembly Language, Cloud Computing, Database Systems, Design \& Analysis of Algorithms, Introduction to Machine Learning, Linear Algebra.}
+        \resumeItem{CGPA 3.76/4.0; Dean's Honor List in all four years.}
+        \resumeItem{Final-year project: Indus Sahulat, supervised by Dr. Sajjad Haider.}
+        \resumeItem{Coursework: Operating Systems, Parallel \& Distributed Computing, Computer Architecture \& Assembly Language, Cloud Computing, Database Systems, Introduction to Machine Learning, Linear Algebra.}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
-% ---------- Research and Projects ----------
-\section{Research and Projects}
-    \resumeSubHeadingListStart
-      \resumePaperHeading
-          {Below the Granularity Floor: Measuring Python Multiprocessing Overhead in Shortest-Path Algorithms}
-          {\textbf{A. Khan}, A. Iqbal, H. Ahmed. \href{https://doi.org/10.5281/zenodo.23002316}{\ul{Paper}} $|$ \href{https://github.com/azizullahkhan16/parallel-sssp-experiments}{\ul{Code}}}
-          {From CSE467, Spring 2025}
-          \resumeItemListStart
-            \resumeItem{Tested whether Python multiprocessing ever speeds up Dijkstra, Bellman--Ford, and A$^*$; with identical graphs and per-edge work, every parallel variant ran slower than sequential, as \textbf{92\%} of the time went to inter-process dispatch.}
-            \resumeItem{Located the break-even point at roughly \textbf{1 ms} of work per task; above it, batching independent queries ran 4--5$\times$ faster.}
-            \resumeItem{Verified all results against NetworkX; the whole study reproduces from one command, with correctness checks in CI.}
-      \resumeItemListEnd
-      \resumePaperHeading
-          {Where Should a Hash Function Live? Measuring Kernel, User-Space, and System-Call Costs for SHA-256 on xv6-riscv}
-          {\textbf{A. Khan}, A. Iqbal. \href{https://doi.org/10.5281/zenodo.23002506}{\ul{Paper}}}
-          {From CSE331, Fall 2024}
-          \resumeItemListStart
-            \resumeItem{Measured what it costs to place SHA-256 in the kernel, in user space, or behind a system call on xv6-riscv; the system call itself was \textbf{nearly free}, adding \textbf{2--4\%} (8--14 clock ticks) over user space for inputs of 100 bytes and above.}
-            \resumeItem{In-kernel hashing was \textbf{3--24$\times$ cheaper}, and the gap came from process creation, not the kernel boundary; all variants shared one core, timed under QEMU on 50--420 byte inputs, 100 runs each.}
-            \resumeItem{Audited our own system call's security: an unchecked caller-supplied length can overflow the kernel stack; specified the fix.}
-      \resumeItemListEnd
-      \resumePaperHeading
-          {Indus Sahulat: Final Year Project}
-          {Supervised by \href{https://www.iba.edu.pk/faculty-profile.php?ftype=\&id=sahaider}{\ul{Dr. Sajjad Haider}}. \href{https://ir.iba.edu.pk/fyp-bscs/22/}{\ul{Report}} $|$ \href{https://github.com/azizullahkhan16/indus-sahulat-backend}{\ul{Code}}}
-          {September 2024 -- May 2025}
-          \resumeItemListStart
-            \resumeItem{Built a real-time emergency response platform for Indus Hospital, connecting patients, ambulance drivers, and dispatch workflows; cut ambulance response time by $\sim$10\% in simulation against the hospital's historical dispatch times.}
-            \resumeItem{Streamed live ambulance locations over WebSockets, with Redis caching cutting peak database writes by $\sim$20\% in testing.}
-      \resumeItemListEnd
-    \resumeSubHeadingListEnd\vspace{2pt}
+% ---------- Research Experience ----------
+\section{Research Experience}
+  \resumeSubHeadingListStart
 
-% ---------- Experience ----------
-\section{Experience}
+    \resumePaperHeading
+      {Below the Granularity Floor: Measuring Python Multiprocessing Overhead in Shortest-Path Algorithms}
+      {\textbf{A. Khan}, A. Iqbal, H. Ahmed. \href{https://doi.org/10.5281/zenodo.23002316}{\ul{Preprint}} $|$ \href{https://github.com/azizullahkhan16/parallel-sssp-experiments}{\ul{Code}}}
+      {2025 -- 2026}
+      {Supervisor: \href{https://www.iba.edu.pk/faculty-profile.php?ftype=\&id=mzainuddin}{\ul{Mr. Muhammad Zain Uddin}}, IBA}
+      \resumeItemListStart
+        \resumeItem{Showed that parallelizing shortest-path algorithms with Python multiprocessing made every variant slower, under identical graphs and per-edge work.}
+        \resumeItem{Rebuilt the experiments independently and traced the cause: in the instrumented configuration, 92\% of the parallel time went to inter-process dispatch, not computation.}
+        \resumeItem{Located the break-even point between 0.07 and 0.9 ms of work per task; above it, batching independent queries ran 4--5$\times$ faster.}
+        \resumeItem{Released a reproducible artifact: one command regenerates every result, each verified against NetworkX, with correctness checks in CI.}
+      \resumeItemListEnd
+
+    \resumePaperHeading
+      {Where Should a Hash Function Live? Measuring Kernel, User-Space, and System-Call Costs for SHA-256 on xv6-riscv}
+      {\textbf{A. Khan}, A. Iqbal. \href{https://doi.org/10.5281/zenodo.23002506}{\ul{Preprint}}}
+      {2024 -- 2026}
+      {Supervisor: \href{https://www.iba.edu.pk/faculty-profile.php?ftype=\&id=tfatima}{\ul{Ms. Tasbiha Fatima}}, IBA}
+      \resumeItemListStart
+        \resumeItem{Built SHA-256 three ways on xv6-riscv (in-kernel, user-space, behind a system call) on one shared compression core, isolating the cost of placement alone.}
+        \resumeItem{Timed each under QEMU on 50--420 byte inputs over 100 runs; the system call added only 2--4\% (8--14 clock ticks) over user space for inputs of 100 bytes and above.}
+        \resumeItem{Measured in-kernel hashing as 3--24$\times$ cheaper, a gap our cost model attributes to process creation, not the kernel boundary.}
+        \resumeItem{Audited the system call's security and found that an unchecked caller-supplied length can overflow the kernel stack; specified the fix.}
+      \resumeItemListEnd
+
+    \resumePaperHeading
+      {Indus Sahulat: Real-Time Emergency Dispatch (Final-Year Project)}
+      {S. Irtiza Zaidi, M. Samji, \textbf{A. Khan}, M. Farooq, S. Alam. \href{https://azizullahkhan16.github.io/Indus_Sahulat_Final_Report.pdf}{\ul{Report}} $|$ \href{https://github.com/azizullahkhan16/indus-sahulat-backend}{\ul{Code}}}
+      {2024 -- 2025}
+      {Supervisor: \href{https://www.iba.edu.pk/faculty-profile.php?ftype=\&id=sahaider}{\ul{Dr. Sajjad Haider}}, IBA}
+      \resumeItemListStart
+        \resumeItem{Built a real-time ambulance dispatch platform for Indus Hospital \& Health Network to cut the delay between an emergency and treatment: a patient's alert dispatches the nearest ambulance and prepares the hospital before arrival.}
+        \resumeItem{Designed and built its backend, which serves a patient app and driver, hospital and admin portals: it assigns the nearest suitable ambulance to each alert, guards against double-booking under concurrent requests, and streams live ambulance locations to every client.}
+        \resumeItem{Demonstrated the platform to the hospital and handed it over to them; the project was graded A.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+% ---------- Industry Experience ----------
+\newpage
+\section{Industry Experience}
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Data Science Dojo}{August 2025 -- Present}
+      {Data Science Dojo}{Aug 2025 -- Present}
       {Software Engineer I, Infrastructure}{Remote}
       \resumeItemListStart
-        \resumeItem{Own reliability of the production Kubernetes platform on Azure (AKS) behind multi-tenant LLM applications: upgrades run with zero user-visible downtime, and the cluster rebuilds from source in one pipeline run.}
-        \resumeItem{Designed an event-driven metering service that replaced manual billing: it aggregates usage for 5 tenants on 8 dimensions, including LLM requests and costs, to enforce quotas and produce bills, and never bills a retried event twice.}
-        \resumeItem{Built synthetic monitoring that continuously exercises \textbf{95\%+} of application workflows, detecting production issues within \textbf{$\sim$8 minutes} and identifying 10+ issues before customer impact.}
-        \resumeItem{Designed a zero-trust hub-and-spoke network across 8 spokes that supports the platform's SOC 2, GDPR, and HIPAA compliance, and built modular infrastructure-as-code that cut environment setup from $\sim$2 hours to \textbf{20 minutes}.}
+        \resumeItem{Own reliability of a production multi-cluster Kubernetes platform (Azure AKS) serving an agentic AI system, including resource allocation and scaling under load: upgrades run with zero user-visible downtime, and a cluster rebuilds from source in one pipeline run.}
+        \resumeItem{Designed an event-driven metering service that replaced manual billing: it measures each tenant's usage on 8 dimensions, including LLM requests and costs, enforces quotas, and never bills a retried event twice.}
+        \resumeItem{Built a synthetic monitoring service that continuously exercises 95\%+ of application workflows, detecting production issues within $\sim$8 minutes and catching 10+ issues before customers were affected.}
+        \resumeItem{Designed a zero-trust hub-and-spoke network across 8 spokes that supports the platform's SOC 2, GDPR and HIPAA compliance, and built modular infrastructure-as-code that cut environment setup from $\sim$2 hours to 20 minutes.}
       \resumeItemListEnd
 
     \resumeSubheading
-      {Salsoft Technologies}{January 2024 -- July 2025}
+      {Salsoft Technologies}{Jan 2024 -- Jul 2025}
       {Junior Backend Developer}{Karachi, Pakistan}
       \resumeItemListStart
-        \resumeItem{Developed backend services for 3 production apps, building reusable access-control, chat, and search modules; kept latency flat on high-traffic endpoints by indexing their heaviest queries and caching their responses.}
+        \resumeItem{Built backend services for 3 production apps, including reusable access-control, chat and search modules, and kept latency flat on high-traffic endpoints by indexing their heaviest queries and caching their responses.}
       \resumeItemListEnd
+
   \resumeSubHeadingListEnd
 
 % ---------- Teaching ----------
 \section{Teaching}
   \resumeSubHeadingListStart
     \resumeSubheading
-      {Institute of Business Administration (IBA)}{August 2023 -- May 2024}
+      {Institute of Business Administration (IBA)}{Aug 2023 -- May 2024}
       {Teaching Assistant, Department of Computer Science}{Karachi, Pakistan}
       \resumeItemListStart
-        \resumeItem{Led labs for CSE141 Introduction to Programming (C++) and CSE142 Object-Oriented Programming, $\sim$50 students each.}
-        \resumeItem{Designed lab exercises and assignments, and held weekly help sessions to work with students one-on-one.}
+        \resumeItem{Taught the weekly labs for CSE141 Introduction to Programming and CSE142 Object Oriented Programming Techniques, both in C++, with $\sim$50 students each.}
+        \resumeItem{Designed lab exercises and assignments, conducted quizzes, and graded labs, assignments and quizzes.}
+        \resumeItem{Held office hours, debugging sessions and review sessions before exams, and answered questions outside class hours.}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
-% ---------- Technical Skills ----------
-\section{Technical Skills}
- \vspace{3pt}\begin{itemize}[leftmargin=0.15in, label={}, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
-    \small{\item{
-     \textbf{Languages}{: Python, Go, C, C++, Java, TypeScript, JavaScript} \\
-     \textbf{Infrastructure}{: Kubernetes, Docker, Terraform, Azure, AWS, Slurm, vLLM, CI/CD, Linux} \\
-     \textbf{Frameworks \& Data}{: FastAPI, Spring Boot, Node.js, React, PostgreSQL, Redis, Prometheus, Grafana, Datadog}
-    }}
- \end{itemize}
-
-% ---------- Leadership ----------
-\section{Leadership}
+% ---------- Honours and Leadership ----------
+\section{Honours, Leadership and Service}
   \resumeSubHeadingListStart
-    \resumeProjectHeading
-      {\textbf{IBA Computer Science Society} $|$ \textit{Module Head, Competitive Programming}}{2024 -- 2025}
+    \resumeLine{\textbf{Dean's Honor List}, Institute of Business Administration, four consecutive years}{2021 -- 2025}
+    \resumeLine{\textbf{Best Module Head Award}, IBA Computer Science Society}{2024 -- 2025}
       \resumeItemListStart
-        \resumeItem{Ran the Competitive Programming module for 100+ participating teams; received the \textbf{Best Module Head Award}.}
+        \resumeItem{Ran the Competitive Programming module for 100+ participating teams.}
       \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{IBA Data Science Society} $|$ \textit{Module Head, Databases}}{2023 -- 2024}
+    \resumeLine{\textbf{Module Head, Databases}, IBA Data Science Society}{2023 -- 2024}
       \resumeItemListStart
         \resumeItem{Led the Databases module and its organizing team, delivering database-focused challenges for students.}
       \resumeItemListEnd
+    \resumeLine{\textbf{Student Volunteer}, Foundation Fighting Poverty}{Sep -- Oct 2024}
+      \resumeItemListStart
+        \resumeItem{Researched grant and CSR funding opportunities for NGOs, and analyzed Pakistan's donation system to identify gaps.}
+        \resumeItem{Participated in fundraising initiatives for verified beneficiary cases.}
+      \resumeItemListEnd
   \resumeSubHeadingListEnd
+
+% ---------- Skills ----------
+\section{Skills}
+ \vspace{2pt}\begin{itemize}[leftmargin=0.15in, label={}, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+    \small{\item{
+     \textbf{Languages}{: Python, Go, C, C++, Java} \\
+     \textbf{Infrastructure}{: Kubernetes, Docker, Terraform, Azure, AWS, Slurm, vLLM, Linux, CI/CD} \\
+     \textbf{Data and Monitoring}{: PostgreSQL, Redis, Prometheus, Grafana, Datadog}
+    }}
+ \end{itemize}
 
 \end{document}
